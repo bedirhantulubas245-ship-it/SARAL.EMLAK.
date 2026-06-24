@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saral Emlak Ofisi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Genel Ayarlar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .bg-glow {
+            position: fixed;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle, rgba(212,175,55,0.06) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Header / Logo Alanı */
+        header {
+            text-align: center;
+            padding: 40px 20px 20px 20px;
+        }
+
+        .logo-container {
+            display: inline-block;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #b38728, #fbf5b7, #daa520, #fbf5b7, #aa771c);
+            background-size: 400% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 8s linear infinite;
+        }
+
+        header p {
+            color: #a6a6a6;
+            font-size: 1rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .main-container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* 1. ANA EKRAN: KATEGORİLER */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, #262626 0%, #141414 100%);
+            border: 1px solid #333333;
+            border-radius: 15px;
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: #d4af37;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15);
+        }
+
+        .category-card i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #d4af37, #ffffcc, #aa771c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .category-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .category-card p {
+            color: #999999;
+            font-size: 0.9rem;
+        }
+
+        /* 2. İLANLAR SAYFASI */
+        .page-section {
+            display: none;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .back-btn {
+            background: none;
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #d4af37;
+            color: #000;
+        }
+
+        .listings-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .listing-item {
+            display: flex;
+            background: #222222;
+            border: 1px solid #333333;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .listing-item:hover {
+            border-color: #d4af37;
+            background: #282828;
+        }
+
+        .listing-img {
+            width: 200px;
+            height: 140px;
+            object-fit: cover;
+        }
+
+        .listing-details {
+            flex: 1;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .listing-info h3 {
+            font-size: 1.2rem;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .listing-info p {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .listing-info .location {
+            color: #d4af37;
+            font-size: 0.85rem;
+        }
+
+        .listing-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ffffff;
+            padding-left: 20px;
+            border-left: 1px solid #333;
+            height: 80%;
+            display: flex;
+            align-items: center;
+        }
+
+        /* 3. DETAY SAYFASI TASARIMI */
+        .detail-wrapper {
+            display: flex;
+            gap: 30px;
+            background: #222;
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .detail-left {
+            flex: 1.2;
+        }
+
+        .detail-main-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid #444;
+        }
+
+        .detail-right {
+            flex: 1;
+        }
+
+        .detail-title {
+            font-size: 1.6rem;
+            color: #fff;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #444;
+            padding-bottom: 10px;
+        }
+
+        /* Teknik Özellikler Tablosu */
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .specs-table tr {
+            border-bottom: 1px solid #333;
+        }
+
+        .specs-table td {
+            padding: 8px 5px;
+            font-size: 0.9rem;
+        }
+
+        .specs-table td.label {
+            color: #aaa;
+            font-weight: 600;
+            width: 50%;
+        }
+
+        .specs-table td.value {
+            color: #fff;
+            text-align: right;
+        }
+
+        .specs-table tr.highlight td.value {
+            color: #d4af37;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .specs-title-sub {
+            background: #2d2d2d;
+            color: #d4af37;
+            padding: 6px 10px;
+            font-weight: 600;
+            margin-top: 15px;
+            border-radius: 5px;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        @keyframes shine {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 20px;
+            color: #555;
+            font-size: 0.85rem;
+            border-top: 1px solid #222;
+        }
+
+        /* Mobil Uyumluluk */
+        @media (max-width: 850px) {
+            .detail-wrapper { flex-direction: column; }
+            .detail-main-img { height: 250px; }
+            .listing-item { flex-direction: column; }
+            .listing-img { width: 100%; height: 180px; }
+            .listing-details { flex-direction: column; align-items: flex-start; gap: 15px; }
+            .listing-price { border-left: none; padding-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <header>
+        <div class="logo-container" onclick="showPage('home')">
+            <h1>Saral Emlak Ofisi</h1>
+        </div>
+        <p>Lüks ve Güvenin Adresi</p>
+    </header>
+
+    <div class="main-container">
+        
+        <!-- ================= ANA EKRAN ================= -->
+        <div id="home-page">
+            <div class="categories-grid">
+                <div class="category-card" onclick="showPage('kiralik')">
+                    <i class="fa-solid fa-key"></i>
+                    <h2>KİRALIK</h2>
+                    <p>Güncel kiralık konut ve iş yeri ilanlarımız.</p>
+                </div>
+
+                <div class="category-card" onclick="showPage('satilik')">
+                    <i class="fa-solid fa-house-chimney"></i>
+                    <h2>SATILIK</h2>
+                    <p>Yatırımlık ve lüks satılık gayrimenkullerimiz.</p>
+                </div>
+
+                <a href="https://wa.me/905000000000" target="_blank" style="text-decoration: none; color: inherit;">
+                    <div class="category-card" style="border-color: rgba(212, 175, 55, 0.3);">
+                        <i class="fa-solid fa-headset"></i>
+                        <h2>DESTEK HATTI</h2>
+                        <p>7/24 WhatsApp üzerinden bize ulaşın.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- ================= KİRALIK SAYFASI ================= -->
+        <div id="kiralik-page" class="page-section">
+            <div class="section-header">
+                <h2>Kiralık İlanlar</h2>
+                <button class="back-btn" onclick="showPage('home')"><i class="fa-solid fa-arrow-left"></i> Geri Dön</button>
+            </div>
+            <div class="listings-list">
+                <!-- Kiralık İlan 1 -->
+                <div class="listing-item" onclick="openDetail('kiralik1')">
+                    <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=500" class="listing-img">
+                    <div class="listing-details">
+                        <div class="listing-info">
+                            <h3>3+1 Havuzlu Lüks Rezidans Dairesi</h3>
+                            <p>Brüt: 150 m² | Oda Sayısı: 3+1</p>
+                            <p class="location"><i class="fa-solid fa-location-dot"></i> İstanbul, Beşiktaş</p>
+                        </div>
+                        <div class="listing-price">45.000 TL</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SATILIK SAYFASI ================= -->
+        <div id="satilik-page" class="page-section">
+            <div class="section-header">
+                <h2>Satılık İlanlar</h2>
+                <button class="back-btn" onclick="showPage('home')"><i class="fa-solid fa-arrow-left"></i> Geri Dön</button>
+            </div>
+            <div class="listings-list">
+                <!-- Satılık İlan 1 -->
+                <div class="listing-item" onclick="openDetail('satilik1')">
+                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=500" class="listing-img">
+                    <div class="listing-details">
+                        <div class="listing-info">
+                            <h3>Saral Premium Bahçeli Müstakil Villa</h3>
+                            <p>Brüt: 420 m² | Oda Sayısı: 5+2</p>
+                            <p class="location"><i class="fa-solid fa-location-dot"></i> Muğla, Bodrum</p>
+                        </div>
+                        <div class="listing-price">34.500.000 TL</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= DETAY SAYFASI ================= -->
+        <div id="detail-page" class="page-section">
+            <div class="section-header">
+                <h2 id="detay-sayfa-basligi">İlan Detayı</h2>
+                <button class="back-btn" id="detay-geri-btn"><i class="fa-solid fa-arrow-left"></i> Listeye Dön</button>
+            </div>
+            
+            <div class="detail-wrapper">
+                <!-- Sol Taraf: Fotoğraf -->
+                <div class="detail-left">
+                    <img id="detay-resim" src="" class="detail-main-img">
+                </div>
+                
+                <!-- Sağ Taraf: İstediğin Teknik Özellikler Tablosu -->
+                <div class="detail-right">
+                    <h3 class="detail-title" id="detay-baslik">İlan Başlığı</h3>
+                    <table class="specs-table">
+                        <tr class="highlight">
+                            <td class="label">Fiyat</td>
+                            <td class="value" id="p-fiyat">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Emlak Tipi</td>
+                            <td class="value" id="p-tip">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">M² Brüt</td>
+                            <td class="value" id="p-brut">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">M² Net</td>
+                            <td class="value" id="p-net">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Bina Yaşı</td>
+                            <td class="value" id="p-yas">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Bulunduğu Kat</td>
+                            <td class="value" id="p-bkat">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Kat Sayısı</td>
+                            <td class="value" id="p-ksayi">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Isıtma</td>
+                            <td class="value" id="p-isitma">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Banyo Sayısı</td>
+                            <td class="value" id="p-banyo">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Mutfak</td>
+                            <td class="value" id="p-mutfak">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Balkon</td>
+                            <td class="value" id="p-balkon">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Asansör</td>
+                            <td class="value" id="p-asansor">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Otopark</td>
+                            <td class="value" id="p-otopark">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Kullanım Durumu</td>
+                            <td class="value" id="p-kullanim">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Site İçerisinde</td>
+                            <td class="value" id="p-siteic">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Site Adı</td>
+                            <td class="value" id="p-siteadi">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Aidat (TL)</td>
+                            <td class="value" id="p-aidat">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Depozito (TL)</td>
+                            <td class="value" id="p-depozito">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Enerji Kimlik Belgesi</td>
+                            <td class="value" id="p-enerji">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Tapu Durumu</td>
+                            <td class="value" id="p-tapu">-</td>
+                        </tr>
+                    </table>
+
+                    <div class="specs-title-sub">ÖZELLİKLER</div>
+                    <table class="specs-table">
+                        <tr>
+                            <td class="label">Cephe</td>
+                            <td class="value" id="p-cephe">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Dış Özellikler</td>
+                            <td class="value" id="p-dis">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">İç Özellikler</td>
+                            <td class="value" id="p-ic">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Muhit</td>
+                            <td class="value" id="p-muhit">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Ulaşım</td>
+                            <td class="value" id="p-ulasim">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Manzara</td>
+                            <td class="value" id="p-manzara">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Konut Tipi</td>
+                            <td class="value" id="p-konuttip">-</td>
+                        </tr>
+                        <tr>
+                            <td class="label">Engelliye/Yaşlıya Uygun</td>
+                            <td class="value" id="p-engelli">-</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Saral Emlak Ofisi. Tüm Hakları Saklıdır.</p>
+    </footer>
+
+    <!-- Arka Planda Verileri Yöneten JavaScript -->
+    <script>
+        // İLAN VERİTABANI (Karşılarına istediğini yazabileceğin alan burası!)
+        const ilanlar = {
+            kiralik1: {
+                baslik: "3+1 Havuzlu Lüks Rezidans Dairesi",
+                resim: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800",
+                kategori: "kiralik",
+                fiyat: "45.000 TL",
+                tip: "Kiralık Daire",
+                brut: "150 m²",
+                net: "135 m²",
+                yas: "3 Yıl",
+                bkat: "12. Kat",
+                ksayi: "20",
+                isitma: "Merkezi (Pay Ölçer)",
+                banyo: "2",
+                mutfak: "Ankastre Kapalı Mutfak",
+                balkon: "Var (Geniş Teras)",
+                asansor: "Var (3 Adet)",
+                otopark: "Var (Kapalı Otopark)",
+                kullanim: "Boş (Hemen Taşınılabilir)",
+                siteic: "Evet",
+                siteadi: "Saral Towers",
+                aidat: "2.500 TL",
+                depozito: "90.000 TL",
+                enerji: "A Sınıfı",
+                tapu: "Kat Mülkiyeti",
+                cephe: "Güney - Doğu",
+                dis: "Yüzme Havuzu, Güvenlik, Spor Salonu",
+                ic: "Akıllı Ev Sistemi, Yerden Isıtma, Jakuzi",
+                muhit: "Merkezde, Alışveriş Merkezine Yakın",
+                ulasim: "Metroya 2 dk yürüme mesafesinde",
+                manzara: "Şehir ve Havuz Manzaralı",
+                konuttip: "Rezidans",
+                engelli: "Evet (Rampa ve Geniş Koridor)"
+            },
+            satilik1: {
+                baslik: "Saral Premium Bahçeli Müstakil Villa",
+                resim: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800",
+                kategori: "satilik",
+                fiyat: "34.500.000 TL",
+                tip: "Satılık Villa",
+                brut: "420 m²",
+                net: "380 m²",
+                yas: "0 (Sıfır)",
+                bkat: "Müstakil",
+                ksayi: "3",
+                isitma: "Yerden Isıtma & Isı Pompası",
+                banyo: "4",
+                mutfak: "Amerikan Ada Mutfak",
+                balkon: "Var (3 Adet Balkon & Veranda)",
+                asansor: "Yok",
+                otopark: "Var (Müstakil 2 Araçlık)",
+                kullanim: "Mülk Sahibi Oturuyor",
+                siteic: "Hayır (Tam Müstakil)",
+                siteadi: "-",
+                aidat: "0 TL",
+                depozito: "-",
+                enerji: "A+ Sınıfı",
+                tapu: "Kat Mülkiyeti (Krediye Uygun)",
+                cephe: "Güney - Batı",
+                dis: "Özel Bahçe, Müstakil Havuz, Kamera Sistemi",
+                ic: "Şömine, Sauna, Giyinme Odası, Çamaşır Odası",
+                muhit: "Nezih ve Sakin Villa Bölgesi",
+                ulasim: "Anayola ve Sahile Araçla 5 dk",
+                manzara: "Deniz ve Doğa Manzaralı",
+                konuttip: "Villa / Müstakil Ev",
+                engelli: "Giriş Katı Uygun"
+            }
+        };
+
+        function showPage(pageId) {
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('kiralik-page').style.display = 'none';
+            document.getElementById('satilik-page').style.display = 'none';
+            document.getElementById('detail-page').style.display = 'none';
+
+            if (pageId === 'home') document.getElementById('home-page').style.display = 'block';
+            else document.getElementById(pageId + '-page').style.display = 'block';
+            
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // İlan detayını açan fonksiyon
+        function openDetail(ilanKey) {
+            const data = ilanlar[ilanKey];
+            if(!data) return;
+
+            // Sayfaları gizle, detayı aç
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('kiralik-page').style.display = 'none';
+            document.getElementById('satilik-page').style.display = 'none';
+            document.getElementById('detail-page').style.display = 'block';
+
+            // Geri dön butonunun hangi listeye döneceğini ayarla
+            document.getElementById('detay-geri-btn').onclick = function() {
+                showPage(data.kategori);
+            };
+
+            // Alanları Doldur
+            document.getElementById('detay-baslik').innerText = data.baslik;
+            document.getElementById('detay-resim').src = data.resim;
+            
+            document.getElementById('p-fiyat').innerText = data.fiyat;
+            document.getElementById('p-tip').innerText = data.tip;
+            document.getElementById('p-brut').innerText = data.brut;
+            document.getElementById('p-net').innerText = data.net;
+            document.getElementById('p-yas').innerText = data.yas;
+            document.getElementById('p-bkat').innerText = data.bkat;
+            document.getElementById('p-ksayi').innerText = data.ksayi;
+            document.getElementById('p-isitma').innerText = data.isitma;
+            document.getElementById('p-banyo').innerText = data.banyo;
+            document.getElementById('p-mutfak').innerText = data.mutfak;
+            document.getElementById('p-balkon').innerText = data.balkon;
+            document.getElementById('p-asansor').innerText = data.asansor;
+            document.getElementById('p-otopark').innerText = data.otopark;
+            document.getElementById('p-kullanim').innerText = data.kullanim;
+            document.getElementById('p-siteic').innerText = data.siteic;
+            document.getElementById('p-siteadi').innerText = data.siteadi;
+            document.getElementById('p-aidat').innerText = data.aidat;
+            document.getElementById('p-depozito').innerText = data.depozito;
+            document.getElementById('p-enerji').innerText = data.enerji;
+            document.getElementById('p-tapu').innerText = data.tapu;
+            
+            document.getElementById('p-cephe').innerText = data.cephe;
+            document.getElementById('p-dis').innerText = data.dis;
+            document.getElementById('p-ic').innerText = data.ic;
+            document.getElementById('p-muhit').innerText = data.muhit;
+            document.getElementById('p-ulasim').innerText = data.ulasim;
+            document.getElementById('p-manzara').innerText = data.manzara;
+            document.getElementById('p-konuttip').innerText = data.konuttip;
+            document.getElementById('p-engelli').innerText = data.engelli;
+
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    </script>
+</body>
+</html>
